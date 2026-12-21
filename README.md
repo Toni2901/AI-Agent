@@ -7,6 +7,8 @@ A CLI-based agentic AI assistant built with Python, [uv](https://docs.astral.sh/
 - Reads and navigates directory structure
 - Reads and updates code files
 - Runs Python files to verify changes and debug errors
+- Searches for items or words in files
+- Deletes files by filename or extensions
 
 ## Prerequisites
 
