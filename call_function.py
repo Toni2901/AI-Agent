@@ -2,6 +2,9 @@ from functions.get_files_info import get_files_info, schema_get_files_info
 from functions.get_file_content import get_file_content, schema_get_file_content
 from functions.run_python_file import run_python_file, schema_run_python_file
 from functions.write_file import write_file, schema_write_file
+from functions.delete_file import delete_file, schema_delete_file
+from functions.delete_file_extension import delete_file_extension, schema_delete_file_extension
+from functions.search_in_file import search_in_file, schema_search_in_files
 import json
 from collections.abc import Callable
 
@@ -9,7 +12,11 @@ available_functions = [
     schema_get_files_info,
     schema_get_file_content,
     schema_run_python_file,
-    schema_write_file
+    schema_write_file,
+    schema_search_in_files,
+    schema_delete_file,
+    schema_delete_file_extension
+
 ]
 
 def call_function(tool_call, verbose: bool = False) -> dict:
@@ -26,6 +33,9 @@ def call_function(tool_call, verbose: bool = False) -> dict:
         "get_files_info": get_files_info,
         "run_python_file": run_python_file,
         "write_file": write_file,
+        "delete_file": delete_file,
+        "delete_file_extension": delete_file_extension,
+        "search_in_files": search_in_file
     }
 
     if function_name not in function_map:
